@@ -114,26 +114,19 @@ async function loadProducts() {
 }
 
 
-/* ---------- بصمة سند ديجيتال (توقيع المطوّر في الفوتر) ---------- */
+/* ---------- فوتر: حقوق النشر + رقم سند ديجيتال ---------- */
 function paintSanad() {
   document.querySelectorAll(".foot").forEach((foot) => {
-    if (foot.querySelector(".sanad")) return;
-    const a = document.createElement("a");
-    a.className = "sanad";
-    a.href = "https://wa.me/201501084747";
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.setAttribute("aria-label", "سند ديجيتال لتطوير البرمجيات");
-    a.innerHTML = '<span class="sanad__mark" aria-hidden="true">\u0633</span>' +
-      '<span class="sanad__text"><b>\u0633\u0646\u062f \u062f\u064a\u062c\u064a\u062a\u0627\u0644</b><span>\u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0627\u062a</span></span>' +
-      '<span class="sanad__num" dir="ltr">+201501084747</span>';
-    foot.appendChild(a);
-    if (!foot.querySelector(".foot__legal")) {
-      const legal = document.createElement("div");
-      legal.className = "foot__legal";
-      legal.textContent = "\u00a9 2026 \u2014 \u0645\u062d\u0641\u0648\u0638 \u062d\u0642 \u0627\u0644\u0637\u0628\u0639 \u0648\u0627\u0644\u0646\u0634\u0631 \u0644\u062f\u0649 \u0633\u0646\u062f \u062f\u064a\u062c\u064a\u062a\u0627\u0644 \u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0627\u062a";
-      foot.appendChild(legal);
-    }
+    if (foot.querySelector(".foot__legal")) return;
+    const legal = document.createElement("div");
+    legal.className = "foot__legal";
+    legal.textContent = "\u00a9 2026 \u2014 \u0645\u062d\u0641\u0648\u0638 \u062d\u0642 \u0627\u0644\u0637\u0628\u0639 \u0648\u0627\u0644\u0646\u0634\u0631 \u0644\u062f\u0649 \u0633\u0646\u062f \u062f\u064a\u062c\u064a\u062a\u0627\u0644 \u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0627\u062a";
+    foot.appendChild(legal);
+    const num = document.createElement("div");
+    num.className = "foot__num";
+    num.setAttribute("dir", "ltr");
+    num.textContent = "+201501084747";
+    foot.appendChild(num);
   });
 }
 
