@@ -208,7 +208,7 @@ function initHero() {
     `<button class="swatch" data-i="${i}" style="background:${c.hex}" aria-pressed="${i === 0}" aria-label="${c.name}"><span class="swatch__name">${c.name}</span></button>`
   ).join("");
   thumbWrap.innerHTML = colors.map((c, i) =>
-    `<button data-i="${i}" aria-pressed="${i === 0}" aria-label="${c.name}"><img src="${c.thumb || c.img}" alt="${c.name}" loading="lazy"></button>`
+    `<button data-i="${i}" aria-pressed="${i === 0}" aria-label="${c.name}"><img src="${c.thumb || c.img}" alt="${c.name}" loading="eager" decoding="async"></button>`
   ).join("");
   sizeWrap.innerHTML = product.sizes.map((s, i) =>
     `<button class="size" data-s="${s}" aria-pressed="${i === 0}">${s}</button>`
@@ -276,7 +276,7 @@ function cardHTML(p) {
   return `<a class="card" href="product.html?id=${encodeURIComponent(p.id)}">
     <div class="card__inner">
       <div class="card__media">
-        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <img src="${p.img}" alt="${p.name}" loading="eager" decoding="async" width="600" height="750">
         ${p.badge ? `<span class="card__badge">${p.badge}</span>` : ""}
       </div>
       <div class="card__body">

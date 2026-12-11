@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم — لَبْس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm-body" data-theme="magenta">
+
+<header class="adm-head">
+  <a class="brand" href="../index.html" aria-label="لَبْس">
+    <span class="brand__mark"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="brand__word">لَبْس<small>LABS</small></span>
+  </a>
+  <div class="adm-head__side">
+    <a class="adm-link" href="../index.html">المتجر</a>
+    <span class="adm-who" id="who"></span>
+    <button class="adm-ghost" id="logout" hidden>خروج</button>
+  </div>
+</header>
+
+<main class="adm-wrap">
+
+  <!-- 1. مش متظبطة -->
+  <section class="adm-card adm-center" id="setup" hidden>
+    <h1>اللوحة مش متظبطة لسه</h1>
+    <p>لازم بيانات قاعدة البيانات (Supabase) تتحدد في ملف <code>assets/config.js</code> الأول، وبعدها اللوحة هتشتغل.</p>
+  </section>
+
+  <!-- 2. تسجيل الدخول -->
+  <section class="adm-card adm-login" id="login" hidden>
+    <h1>تسجيل الدخول</h1>
+    <p class="adm-sub">لوحة تحكم المتجر — لصاحب المحل بس.</p>
+    <form id="loginForm" autocomplete="on">
+      <label class="adm-field">
+        <span>الإيميل</span>
+        <input type="email" id="email" name="email" required autocomplete="username" placeholder="name@example.com" dir="ltr">
+      </label>
+      <label class="adm-field">
+        <span>الباسورد</span>
+        <input type="password" id="password" name="password" required autocomplete="current-password" dir="ltr">
+      </label>
+      <p class="adm-err" id="loginErr" hidden></p>
+      <button class="adm-btn adm-btn--main" id="loginBtn" type="submit">دخول</button>
+    </form>
+  </section>
+
+  <!-- 3. اللوحة -->
+  <section id="app" hidden>
+    <div class="adm-toolbar">
+      <div>
+        <h1>المنتجات <span class="adm-count" id="count">0</span></h1>
+        <p class="adm-sub">أي حاجة تضيفها هنا بتظهر في المتجر على طول.</p>
+      </div>
+      <button class="adm-btn adm-btn--main" id="newBtn">+ منتج جديد</button>
+    </div>
+    <div class="adm-list" id="list"></div>
+    <p class="adm-empty" id="listEmpty" hidden>مفيش منتجات لسه. اضغط «منتج جديد» وابدأ.</p>
+  </section>
+</main>
+
+<!-- محرر المنتج -->
+<div class="adm-modal" id="editor" hidden>
+  <div class="adm-modal__box" role="dialog" aria-modal="true" aria-label="تعديل منتج">
+    <div class="adm-modal__head">
+      <h2 id="editorTitle">منتج جديد</h2>
+      <button class="adm-ghost" id="closeEditor" aria-label="إغلاق">✕</button>
+    </div>
+
+    <form id="productForm" class="adm-form">
+      <label class="adm-field">
+        <span>اسم المنتج *</span>
+        <input type="text" id="f-name" required placeholder="مثال: تيشيرت أوفرسايز قطن تقيل">
+      </label>
+
+      <label class="adm-field">
+        <span>الوصف</span>
+        <textarea id="f-desc" rows="3" placeholder="قطن مصري ١٠٠٪، قصة واسعة..."></textarea>
+      </label>
+
+      <div class="adm-row">
+        <label class="adm-field">
+          <span>القسم</span>
+          <input type="text" id="f-cat" list="catList" placeholder="تيشيرتات">
+          <datalist id="catList">
+            <option>تيشيرتات</option><option>هوديز</option><option>قمصان</option>
+            <option>بناطيل</option><option>جاكيتات</option><option>فساتين</option>
+            <option>تريكو</option><option>إكسسوارات</option>
+          </datalist>
+        </label>
+        <label class="adm-field">
+          <span>شارة (اختياري)</span>
+          <input type="text" id="f-badge" placeholder="جديد / عرض / الأكثر مبيعًا">
+        </label>
+      </div>
+
+      <div class="adm-row">
+        <label class="adm-field">
+          <span>السعر (ج.م) *</span>
+          <input type="number" id="f-price" min="0" step="1" required placeholder="490">
+        </label>
+        <label class="adm-field">
+          <span>السعر قبل الخصم</span>
+          <input type="number" id="f-was" min="0" step="1" placeholder="650">
+        </label>
+      </div>
+
+      <label class="adm-field">
+        <span>المقاسات (بينهم فاصلة)</span>
+        <input type="text" id="f-sizes" placeholder="S, M, L, XL">
+      </label>
+
+      <div class="adm-block">
+        <div class="adm-block__head">
+          <span>الألوان</span>
+          <button type="button" class="adm-ghost adm-ghost--sm" id="addColor">+ لون</button>
+        </div>
+        <div id="colors" class="adm-colors"></div>
+        <p class="adm-hint">لكل لون: الاسم، الكود، وصورة اللون (لو حبيت).</p>
+      </div>
+
+      <div class="adm-block">
+        <div class="adm-block__head"><span>صور المنتج</span></div>
+        <input type="file" id="f-images" accept="image/*" multiple class="adm-file">
+        <div class="adm-thumbs" id="thumbs"></div>
+        <p class="adm-hint">أول صورة هي اللي تظهر في المتجر.</p>
+      </div>
+
+      <label class="adm-check">
+        <input type="checkbox" id="f-active" checked>
+        <span>ظاهر في المتجر</span>
+      </label>
+
+      <p class="adm-err" id="saveErr" hidden></p>
+
+      <div class="adm-modal__foot">
+        <button type="button" class="adm-ghost" id="cancelEditor">إلغاء</button>
+        <button type="submit" class="adm-btn adm-btn--main" id="saveBtn">حفظ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../assets/config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
