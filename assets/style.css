@@ -394,6 +394,7 @@ ul{margin:0;padding:0;list-style:none}
 
 /* ---------- بصمة سند ديجيتال ---------- */
 .foot__legal{flex-basis:100%;text-align:center;font-size:10px;color:var(--muted);opacity:.85;margin-top:2px}
+.foot__name{flex-basis:100%;text-align:center;font-size:10.5px;color:var(--muted);opacity:.85;margin-top:2px}
 .foot__num{flex-basis:100%;text-align:center;font-size:10.5px;color:var(--muted);opacity:.85;letter-spacing:.04em;margin-top:2px}
 
 /* ---------- footer ---------- */
