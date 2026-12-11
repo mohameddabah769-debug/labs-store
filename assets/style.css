@@ -459,3 +459,20 @@ ul{margin:0;padding:0;list-style:none}
   .thumb-arrow{width:26px;height:26px}
 }
 
+
+/* ---------- صفحة السلة والطلب: ثيم فاتح ثابت (مش بيتقلب مع لون القطعة) ---------- */
+body.page-cart{
+  --bg:#faf7f6; --bg2:#f1eaec; --fg:#1f1a1c; --muted:#6f6167;
+  --panel:#ffffff; --line:#e9dde0; --accent:#b3185a;
+  background:radial-gradient(120% 90% at 50% -10%, #ffffff 0%, #faf7f6 45%, #f6efef 100%);
+  color:var(--fg);
+}
+body.page-cart .cart-pill{background:#fff;border-color:var(--line)}
+body.page-cart .cart-pill:hover{background:#fdf3f6}
+body.page-cart .btn{background:var(--accent);color:#fff;box-shadow:0 10px 0 -6px rgba(179,24,90,.35),0 18px 30px -20px rgba(179,24,90,.55)}
+body.page-cart .summary{background:#fff;box-shadow:0 12px 30px -24px rgba(31,26,28,.5)}
+body.page-cart .line__img{background:#f6f0f1}
+body.page-cart .fieldline input,body.page-cart .fieldline textarea{background:#fff;border-color:var(--line)}
+body.page-cart .fieldline input::placeholder,body.page-cart .fieldline textarea::placeholder{color:#a2939a;opacity:1}
+body.page-cart .foot{border-top-color:var(--line)}
+body.page-cart .qty button{color:var(--accent)}
