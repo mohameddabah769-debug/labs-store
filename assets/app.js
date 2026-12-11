@@ -100,7 +100,7 @@ async function loadProducts() {
   if (!cfg.url || !cfg.anonKey) return false;
   try {
     const res = await fetch(
-      `${cfg.url}/rest/v1/products?select=*&active=eq.true&order=created_at.desc`,
+      `${cfg.url}/rest/v1/labs_products?select=*&active=eq.true&order=created_at.desc`,
       { headers: { apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}` } }
     );
     if (!res.ok) return false;
@@ -128,6 +128,12 @@ function paintSanad() {
       '<span class="sanad__text"><b>\u0633\u0646\u062f \u062f\u064a\u062c\u064a\u062a\u0627\u0644</b><span>\u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0627\u062a</span></span>' +
       '<span class="sanad__num" dir="ltr">+201501084747</span>';
     foot.appendChild(a);
+    if (!foot.querySelector(".foot__legal")) {
+      const legal = document.createElement("div");
+      legal.className = "foot__legal";
+      legal.textContent = "\u00a9 2026 \u2014 \u0645\u062d\u0641\u0648\u0638 \u062d\u0642 \u0627\u0644\u0637\u0628\u0639 \u0648\u0627\u0644\u0646\u0634\u0631 \u0644\u062f\u0649 \u0633\u0646\u062f \u062f\u064a\u062c\u064a\u062a\u0627\u0644 \u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0627\u062a";
+      foot.appendChild(legal);
+    }
   });
 }
 

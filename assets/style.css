@@ -409,6 +409,7 @@ ul{margin:0;padding:0;list-style:none}
 .sanad__text{display:flex;flex-direction:column;line-height:1.2}
 .sanad__text b{font-size:11.5px;font-weight:600}
 .sanad__text span{font-size:9.5px;color:var(--muted)}
+.foot__legal{flex-basis:100%;text-align:center;font-size:10px;color:var(--muted);opacity:.85;margin-top:2px}
 .sanad__num{font-size:10.5px;color:var(--muted);margin-inline-start:4px}
 
 /* ---------- footer ---------- */

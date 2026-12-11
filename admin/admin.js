@@ -4,7 +4,7 @@ const cfg = window.LABS_CONFIG || {};
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
 const money = (n) => `${Number(n || 0).toLocaleString("en-US")} ج.م`;
-const BUCKET = "product-images";
+const BUCKET = "labs-product-images";
 
 let sb = null;
 let rows = [];          // كل المنتجات من قاعدة البيانات
@@ -48,7 +48,7 @@ $("logout").addEventListener("click", async () => { await sb.auth.signOut(); });
 
 /* ---------- قائمة المنتجات ---------- */
 async function load() {
-  const { data, error } = await sb.from("products").select("*").order("created_at", { ascending: false });
+  const { data, error } = await sb.from("labs_products").select("*").order("created_at", { ascending: false });
   if (error) { $("list").innerHTML = `<p class="adm-err">مش قادر أجيب المنتجات: ${error.message}</p>`; return; }
   rows = data || [];
   renderList();
@@ -84,7 +84,7 @@ function renderList() {
 async function remove(id) {
   const p = rows.find((r) => r.id === id);
   if (!confirm(`تأكيد مسح «${p ? p.name : "المنتج"}»؟ مش هيرجع تاني.`)) return;
-  const { error } = await sb.from("products").delete().eq("id", id);
+  const { error } = await sb.from("labs_products").delete().eq("id", id);
   if (error) { alert("المسح مش ناجح: " + error.message); return; }
   load();
 }
@@ -214,10 +214,10 @@ $("productForm").addEventListener("submit", async (e) => {
 
   let error;
   if (editing) {
-    ({ error } = await sb.from("products").update(row).eq("id", editing.id));
+    ({ error } = await sb.from("labs_products").update(row).eq("id", editing.id));
   } else {
     row.id = (crypto.randomUUID ? crypto.randomUUID() : `p-${Date.now()}`);
-    ({ error } = await sb.from("products").insert(row));
+    ({ error } = await sb.from("labs_products").insert(row));
   }
   $("saveBtn").disabled = false;
   if (error) { err.textContent = "الحفظ مش ناجح: " + error.message; err.hidden = false; return; }
