@@ -391,6 +391,26 @@ ul{margin:0;padding:0;list-style:none}
 
 .empty{text-align:center;padding:60px 20px;color:var(--muted)}
 
+
+/* ---------- بصمة سند ديجيتال ---------- */
+.sanad{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 14px;border-radius:14px;
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--fg);text-decoration:none;
+  transition:transform .25s var(--ease),border-color .3s,background .3s;
+}
+.sanad:hover{transform:translateY(-2px);border-color:var(--accent)}
+.sanad__mark{
+  width:30px;height:30px;flex:none;display:grid;place-items:center;
+  font-size:17px;font-weight:700;line-height:1;color:var(--accent);
+  border:1px solid var(--line);border-radius:9px;
+}
+.sanad__text{display:flex;flex-direction:column;line-height:1.2}
+.sanad__text b{font-size:11.5px;font-weight:600}
+.sanad__text span{font-size:9.5px;color:var(--muted)}
+.sanad__num{font-size:10.5px;color:var(--muted);margin-inline-start:4px}
+
 /* ---------- footer ---------- */
 .foot{
   border-top:1px solid var(--line);margin-top:40px;

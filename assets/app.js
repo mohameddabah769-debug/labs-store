@@ -113,6 +113,24 @@ async function loadProducts() {
   }
 }
 
+
+/* ---------- بصمة سند ديجيتال (توقيع المطوّر في الفوتر) ---------- */
+function paintSanad() {
+  document.querySelectorAll(".foot").forEach((foot) => {
+    if (foot.querySelector(".sanad")) return;
+    const a = document.createElement("a");
+    a.className = "sanad";
+    a.href = "https://wa.me/201501084747";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", "سند ديجيتال لتطوير البرمجيات");
+    a.innerHTML = '<span class="sanad__mark" aria-hidden="true">\u0633</span>' +
+      '<span class="sanad__text"><b>\u0633\u0646\u062f \u062f\u064a\u062c\u064a\u062a\u0627\u0644</b><span>\u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0627\u062a</span></span>' +
+      '<span class="sanad__num" dir="ltr">+201501084747</span>';
+    foot.appendChild(a);
+  });
+}
+
 /* ---------- cart ---------- */
 const CART_KEY = "labs_cart_v1";
 
@@ -524,6 +542,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   await loadProducts();
   if (!document.body.dataset.theme) applyTheme(storedTheme());
   paintCartCount();
+  paintSanad();
   initHero();
   initShop();
   initProduct();

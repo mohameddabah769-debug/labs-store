@@ -129,3 +129,21 @@ body.adm-body{
   .adm-color .c-file{grid-area:file}
   .adm-color .c-prev{grid-area:prev}
 }
+
+/* ---------- بصمة سند ديجيتال ---------- */
+.adm-foot{display:flex;justify-content:center;padding:0 var(--pad) 40px}
+.sanad{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 15px;border-radius:14px;
+  border:1px solid #e6dade;background:#fff;color:#221a1d;text-decoration:none;
+  transition:transform .25s cubic-bezier(.22,.61,.36,1),border-color .3s;
+}
+.sanad:hover{transform:translateY(-2px);border-color:#b3185a}
+.sanad__mark{
+  width:30px;height:30px;flex:none;display:grid;place-items:center;
+  font-size:17px;font-weight:700;line-height:1;color:#b3185a;
+  border:1px solid #e6dade;border-radius:9px;
+}
+.sanad__text{display:flex;flex-direction:column;line-height:1.2}
+.sanad__text b{font-size:11.5px;font-weight:600}
+.sanad__text span{font-size:9.5px;color:#7c6b71}
+.sanad__num{font-size:10.5px;color:#7c6b71;margin-inline-start:4px}
