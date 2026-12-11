@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتجر — لَبْس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-theme="magenta">
+
+<header class="head">
+  <a class="brand" href="index.html" aria-label="لَبْس">
+    <span class="brand__mark"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="brand__word">لَبْس<small>LABS</small></span>
+  </a>
+  <nav class="nav">
+    <a href="shop.html" aria-current="page">المتجر</a>
+    <a href="shop.html#cats">الأقسام</a>
+    <a href="product.html?id=tee-oversize">القطعة</a>
+  </nav>
+  <a class="cart-pill" href="cart.html">السلة <b data-cart-count style="display:none">0</b></a>
+</header>
+
+<main class="page wrap">
+  <div class="page-head">
+    <div>
+      <h1>كل <b>المتجر</b></h1>
+      <p>قطع مختارة، أسعار واضحة، والطلب على واتساب في دقيقة.</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="chip" id="shopCount" aria-pressed="false">—</span>
+      <select class="chip" id="sortSel" aria-label="ترتيب">
+        <option value="featured">الترتيب: المقترح</option>
+        <option value="low">السعر: الأقل الأول</option>
+        <option value="high">السعر: الأعلى الأول</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="filters" id="filters" role="group" aria-label="أقسام"></div>
+  <div class="grid" id="shopGrid"></div>
+</main>
+
+<footer class="foot">
+  <div><b>لَبْس</b> · القاهرة</div>
+  <div>واتساب ٠١٥٠١٠٨٤٧٤٧ · توصيل ٢-٤ أيام · استبدال ١٠ أيام</div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

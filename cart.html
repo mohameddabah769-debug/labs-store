@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>السلة — لَبْس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-theme="magenta">
+
+<header class="head">
+  <a class="brand" href="index.html" aria-label="لَبْس">
+    <span class="brand__mark"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="brand__word">لَبْس<small>LABS</small></span>
+  </a>
+  <nav class="nav">
+    <a href="shop.html">المتجر</a>
+    <a href="shop.html#cats">الأقسام</a>
+    <a href="product.html?id=tee-oversize">القطعة</a>
+    <a href="cart.html" aria-current="page">السلة</a>
+  </nav>
+  <a class="cart-pill" href="cart.html">السلة <b data-cart-count style="display:none">0</b></a>
+</header>
+
+<main class="page wrap">
+  <div class="page-head">
+    <div>
+      <h1>السلة <b>والطلب</b></h1>
+      <p>راجع قطعك، وكمّل بياناتك، والطلب بيوصل على واتساب جاهز.</p>
+    </div>
+  </div>
+
+  <div class="cart-layout">
+    <section id="cartLines"></section>
+
+    <aside class="summary" id="cartSummary">
+      <h3>ملخص الطلب</h3>
+      <div class="summary__row"><span>الإجمالي الفرعي</span><b id="subtotal">—</b></div>
+      <div class="summary__row"><span>الشحن</span><b id="shipping">—</b></div>
+      <div class="summary__total"><span>الإجمالي</span><span id="total">—</span></div>
+      <p class="summary__note">الشحن مجاني فوق ١٥٠٠ ج.م. الدفع عند الاستلام.</p>
+
+      <form id="orderForm" style="margin-top:6px">
+        <div class="fieldline"><label for="name">الاسم</label><input id="name" name="name" required placeholder="اسمك الكامل"></div>
+        <div class="fieldline"><label for="phone">الموبايل</label><input id="phone" name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        <div class="fieldline"><label for="address">العنوان</label><textarea id="address" name="address" required placeholder="المحافظة، المدينة، الشارع، رقم العمارة"></textarea></div>
+        <div class="fieldline"><label for="note">ملاحظات (اختياري)</label><input id="note" name="note" placeholder="وقت التوصيل المناسب مثلًا"></div>
+        <button class="btn btn--block" type="submit" style="margin-top:14px">كمّل الطلب على واتساب</button>
+      </form>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <div><b>لَبْس</b> · القاهرة</div>
+  <div>واتساب ٠١٥٠١٠٨٤٧٤٧ · توصيل ٢-٤ أيام · استبدال ١٠ أيام</div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
